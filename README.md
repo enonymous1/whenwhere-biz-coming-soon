@@ -76,26 +76,6 @@ field centers:
 
 ![Coming Soon on mobile — the same page, form stacked and button full-width](screenshots/mobile.png)
 
-## Preview
-
-`index.html` + `style.css` + `config.js` + `app.js` are the page — open `index.html` in a browser, or serve the
-folder so paths resolve exactly as they will on Pages:
-
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000
-```
-
-Note: with `LAUNCH_LIST_ENDPOINT` still blank, the form tells
-visitors signups aren't open yet instead of silently dropping their
-email. Wire the endpoint first (below), then push. The URL goes in
-two places that must stay in sync: `LAUNCH_LIST_ENDPOINT` in
-`WHENWHERE_CONFIG` (the JavaScript path) and the form's `action`
-(the no-JavaScript fallback, which posts straight to the same
-endpoint). A signup that takes longer than 15 seconds reports
-"That’s taking too long" and can be retried — the server dedups,
-so a retry never creates a second row.
-
 ## Launch-list setup
 
 Full step-by-step instructions — private Sheet, Apps Script
@@ -108,6 +88,33 @@ app URL as `LAUNCH_LIST_ENDPOINT` in `WHENWHERE_CONFIG` in
 `config.js`, push once. After that, every signup lands as a row in
 the Sheet — `Submitted | Email`, deduped by address — and the list
 is yours to export when launch time comes.
+
+Wire the endpoint before pushing: with `LAUNCH_LIST_ENDPOINT`
+still blank, the form tells visitors signups aren't open yet
+instead of silently dropping their email. The URL goes in two
+places that must stay in sync: `LAUNCH_LIST_ENDPOINT` in
+`WHENWHERE_CONFIG` (the JavaScript path) and the form's `action`
+(the no-JavaScript fallback, which posts straight to the same
+endpoint). A signup that takes longer than 15 seconds reports
+"That's taking too long" and can be retried — the server dedups,
+so a retry never creates a second row.
+
+**How the list stays private.** The Sheet itself is private —
+Share set to Restricted, just you (plus anyone you explicitly add
+as an Editor) — and it is never published to the web. The Web app
+is public only in the sense that anyone can POST an email to it:
+it runs as you ("Execute as: Me"), and it only ever appends one
+address to your Sheet — it answers plain `'ok'` and never shows
+the list, so a visitor can never read anyone else's address. Each
+signup stores just a timestamp and the email — no name, no
+message, no tracking — and a repeat signup still gets "You're on
+the list" with no second row, so the endpoint never reveals
+whether an address was already on it. Each new signup gets one
+confirmation email from your Gmail (on by default); if the signup
+wasn't theirs, or they want off the list, they reply and you
+delete their row — that is the unsubscribe until the launch mail
+tool takes over. At launch, export the Sheet to CSV and import it
+into whatever sends the launch email.
 
 How one signup travels:
 
@@ -164,13 +171,33 @@ launch list lives in the Sheet, not the repo.
 
 ## Custom domain
 
-To serve this page at `whenwhere.biz` itself (instead of the
-github.io URL), see
-[docs/CUSTOM-DOMAIN.md](docs/CUSTOM-DOMAIN.md). The short version:
-the repo already carries a `CNAME` file with `whenwhere.biz`;
-point the domain's DNS at GitHub's Pages IPs and turn on Enforce
-HTTPS. When the full site is ready, the custom domain moves to the
-main-site repo and the DNS stays the same.
+`whenwhere.biz` already serves this page — the domain is held at
+Wix (registrar Tucows, DNS managed in Wix), and the move from Wix
+to GitHub Pages is what the repo's `CNAME` file + DNS records do.
+Full step-by-step, including troubleshooting, is in
+[docs/CUSTOM-DOMAIN.md](docs/CUSTOM-DOMAIN.md). The shape of it:
+
+- The repo carries a `CNAME` file with `whenwhere.biz` — that is
+  what tells GitHub the domain belongs to this page.
+- In Wix (**Settings → Domains → `whenwhere.biz` → DNS records**,
+  or Advanced), the records that pointed the domain at Wix were
+  replaced with GitHub's Pages addresses: four A records on the
+  apex (`@`) — `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153`, `185.199.111.153` — and a `www` CNAME to
+  `enonymous1.github.io`. Mail and verification records (MX, TXT)
+  were left alone; only the records that serve the website
+  changed.
+- Once the DNS resolved to GitHub, **Enforce HTTPS** was turned on
+  in the repo's **Settings → Pages**; GitHub provisions the
+  certificate for free.
+
+The Wix site itself was never deleted, just disconnected from the
+domain — going back would mean pointing the DNS at Wix's records
+again. The github.io URL kept working the whole time, so the page
+was never down while the domain moved. When the full site is
+ready, this page is the one that comes down — the `CNAME` moves
+to the main-site repo, the DNS stays exactly the same, and
+`whenwhere.biz` starts serving the main site instead.
 
 When the full site is ready, this page is the one that comes down —
 `whenwhere.biz` points at the main site instead.
