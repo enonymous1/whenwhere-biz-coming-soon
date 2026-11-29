@@ -50,18 +50,31 @@ there.
 
 ## Screenshots
 
-Captured from the page in dark mode (the page follows the OS — the
-light rendering is the same layout in warm ivory). Serve the folder
-over HTTP first so the fonts load.
+The current shots live in `screenshots/` — one pair, always the live
+page: `desktop.png` (1440×900) and `mobile.png` (390×844), both dark
+mode (the page follows the OS — the light rendering is the same layout
+in warm ivory). `manifest.json` next to them records the commit they
+were taken at; a pair is stale when a commit touching `index.html`,
+`style.css`, `app.js`, or `config.js` is newer than that commit.
+Superseded shots move to `screenshots/archive/` under their original
+names — the top level is always the current page. Re-shoot with:
 
-Desktop — 1920×1080, the most common desktop resolution:
+```bash
+node tools/shoot-screenshots.mjs
+```
 
-![Coming Soon on desktop — the wordmark, headline, and single email signup](docs/screenshots/hero-desktop.png)
+(needs Node 20+ and a Chrome/Chromium binary; see
+`screenshots/README.md` for the full convention, including shooting
+the live URL with `--url`.)
 
-Mobile — 390×844, a typical phone viewport. The form stacks, the
-button goes full-width, and the email field centers:
+Desktop:
 
-![Coming Soon on mobile — the same page, form stacked and button full-width](docs/screenshots/hero-mobile.png)
+![Coming Soon on desktop — the wordmark, headline, and single email signup](screenshots/desktop.png)
+
+Mobile — the form stacks, the button goes full-width, and the email
+field centers:
+
+![Coming Soon on mobile — the same page, form stacked and button full-width](screenshots/mobile.png)
 
 ## Preview
 
@@ -174,10 +187,15 @@ whenwhere-biz-coming-soon/
 ├── docs/
 │   ├── LAUNCH-LIST-SETUP.md    # private Sheet + Apps Script setup, testing, troubleshooting
 │   ├── LAUNCH-LIST-PIPELINE.md # how one signup travels: form → Sheet → emails → launch
-│   ├── CUSTOM-DOMAIN.md        # point whenwhere.biz at this page (DNS + HTTPS)
-│   └── screenshots/
-│       ├── hero-desktop.png    # README desktop shot (1920×1080, dark mode)
-│       └── hero-mobile.png     # README mobile shot (390×844, dark mode)
+│   └── CUSTOM-DOMAIN.md        # point whenwhere.biz at this page (DNS + HTTPS)
+├── screenshots/
+│   ├── desktop.png             # current desktop shot (1440×900, dark mode)
+│   ├── mobile.png              # current mobile shot (390×844, dark mode)
+│   ├── manifest.json           # commit + date the pair was taken at
+│   ├── README.md               # the screenshots convention
+│   └── archive/                # superseded shots, original names kept
+├── tools/
+│   └── shoot-screenshots.mjs   # re-shoot the pair (Node 20+, Chrome)
 ├── index.html                  # the page (markup + JSON-LD only)
 ├── style.css                   # all page styles, incl. the CSS starfield fallback
 ├── config.js                   # WHENWHERE_CONFIG (the launch-list endpoint)

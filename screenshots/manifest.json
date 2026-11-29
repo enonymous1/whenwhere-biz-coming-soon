@@ -1,0 +1,18 @@
+{
+  "source": "local",
+  "commit": "5902cab",
+  "taken": "2026-11-29",
+  "theme": "dark",
+  "shots": {
+    "desktop": {
+      "file": "desktop.png",
+      "viewport": "1440x900",
+      "deviceScaleFactor": 1
+    },
+    "mobile": {
+      "file": "mobile.png",
+      "viewport": "390x844",
+      "deviceScaleFactor": 2
+    }
+  }
+}
