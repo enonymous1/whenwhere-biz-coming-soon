@@ -38,11 +38,6 @@ there.
   anywhere that is not the form, the button, or a link sends a
   shooting star streaking from that spot (at most three at once).
   Both are skipped under `prefers-reduced-motion`.
-- **No email address is listed anywhere on the page.** The original
-  Wix version signed people up by opening their mail app addressed
-  to hello@whenwhere.biz; that mailto hand-off is gone — the form
-  now records the address itself, and there is no "email us at"
-  line to scrape or to answer by hand.
 - **GoatCounter analytics** — one async script in `<head>` reports
   each page view (path, title, referrer) to
   https://whenwherebiz.goatcounter.com. No cookies, no personal
@@ -74,7 +69,7 @@ Desktop:
 Mobile — the form stacks, the button goes full-width, and the email
 field centers:
 
-![Coming Soon on mobile — the same page, form stacked and button full-width](screenshots/mobile.png)
+<img src="screenshots/mobile.png" width="390" alt="Coming Soon on mobile — the same page, form stacked and button full-width">
 
 ## Launch-list setup
 
@@ -181,12 +176,18 @@ Full step-by-step, including troubleshooting, is in
   what tells GitHub the domain belongs to this page.
 - In Wix (**Settings → Domains → `whenwhere.biz` → DNS records**,
   or Advanced), the records that pointed the domain at Wix were
-  replaced with GitHub's Pages addresses: four A records on the
-  apex (`@`) — `185.199.108.153`, `185.199.109.153`,
-  `185.199.110.153`, `185.199.111.153` — and a `www` CNAME to
-  `enonymous1.github.io`. Mail and verification records (MX, TXT)
-  were left alone; only the records that serve the website
-  changed.
+  replaced with GitHub's Pages addresses:
+
+  | Host | Type | Value |
+  | --- | --- | --- |
+  | `@` | A | `185.199.108.153` |
+  | `@` | A | `185.199.109.153` |
+  | `@` | A | `185.199.110.153` |
+  | `@` | A | `185.199.111.153` |
+  | `www` | CNAME | `enonymous1.github.io` |
+
+  Mail and verification records (MX, TXT) were left alone; only
+  the records that serve the website changed.
 - Once the DNS resolved to GitHub, **Enforce HTTPS** was turned on
   in the repo's **Settings → Pages**; GitHub provisions the
   certificate for free.
