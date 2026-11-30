@@ -45,14 +45,16 @@ there.
 
 ## Screenshots
 
-The current shots live in `screenshots/` — one pair, always the live
-page: `desktop.png` (1440×900) and `mobile.png` (390×844), both dark
-mode (the page follows the OS — the light rendering is the same layout
-in warm ivory). `manifest.json` next to them records the commit they
-were taken at; a pair is stale when a commit touching `index.html`,
-`style.css`, `app.js`, or `config.js` is newer than that commit.
-Superseded shots move to `screenshots/archive/` under their original
-names — the top level is always the current page. Re-shoot with:
+The current shots live in `screenshots/` — one set, always the live
+page: `desktop.png` (1440×900) and `mobile.png` (390×844), dark mode,
+plus the same two viewports in light mode (`desktop-light.png`,
+`mobile-light.png`) for comparison. `manifest.json` next to them
+records the commit they were taken at; a set is stale when a commit
+touching `index.html`, `style.css`, `app.js`, or `config.js` is newer
+than that commit. Superseded shots move to `screenshots/archive/`
+under their original names — the top level is always the current
+page. The set is kept current automatically after each deploy (see
+`screenshots/README.md`); re-shoot by hand with:
 
 ```bash
 node tools/shoot-screenshots.mjs
@@ -219,7 +221,9 @@ whenwhere-biz-coming-soon/
 ├── screenshots/
 │   ├── desktop.png             # current desktop shot (1440×900, dark mode)
 │   ├── mobile.png              # current mobile shot (390×844, dark mode)
-│   ├── manifest.json           # commit + date the pair was taken at
+│   ├── desktop-light.png      # current desktop shot (1440×900, light mode)
+│   ├── mobile-light.png       # current mobile shot (390×844, light mode)
+│   ├── manifest.json           # commit + date the set was taken at
 │   ├── README.md               # the screenshots convention
 │   └── archive/                # superseded shots, original names kept
 ├── tools/

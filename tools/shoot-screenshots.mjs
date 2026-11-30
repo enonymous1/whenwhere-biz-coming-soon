@@ -12,12 +12,14 @@
 // on a normal machine leave it off). --chrome overrides Chrome discovery.
 //
 // Output (default: screenshots/ next to this script's repo root):
-//   desktop.png  — 1440x900 viewport, dark mode, deviceScaleFactor 1
-//   mobile.png   — 390x844 viewport, dark mode, deviceScaleFactor 2
+//   desktop.png        — 1440x900 viewport, dark mode, deviceScaleFactor 1
+//   mobile.png         — 390x844 viewport, dark mode, deviceScaleFactor 2
+//   desktop-light.png  — same viewport, light mode
+//   mobile-light.png   — same viewport, light mode
 //   manifest.json — the commit the shots were taken at, the date, and the
-//     viewport each shot used. A shot is stale when a commit touching
-//     index.html, style.css, app.js, or config.js is newer than the
-//     manifest's commit; re-shoot, then move the superseded pair into
+//     viewport + theme each shot used. A set is stale when a commit
+//     touching index.html, style.css, app.js, or config.js is newer than
+//     the manifest's commit; re-shoot, then move the superseded set into
 //     screenshots/archive/ under their original names.
 //
 // Requires Node 20+ (global WebSocket) and a Chrome/Chromium binary.
@@ -136,7 +138,6 @@ async function main() {
     });
     await send(ws, 'Page.enable');
     await send(ws, 'Runtime.enable');
-    await send(ws, 'Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
 
     const shoot = async (name, width, height, dsf, mobile) => {
       await send(ws, 'Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dsf, mobile });
@@ -153,8 +154,14 @@ async function main() {
       console.log(`${name}: ${buf.length} bytes (${width}x${height}${mobile ? ', mobile' : ''})`);
     };
 
-    await shoot('desktop.png', 1440, 900, 1, false);
-    await shoot('mobile.png', 390, 844, 2, true);
+    // Dark first (the pair the README shows), then light — same
+    // viewports, so the two themes sit side by side for comparison.
+    for (const theme of ['dark', 'light']) {
+      await send(ws, 'Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
+      const suffix = theme === 'dark' ? '' : '-light';
+      await shoot(`desktop${suffix}.png`, 1440, 900, 1, false);
+      await shoot(`mobile${suffix}.png`, 390, 844, 2, true);
+    }
     ws.close();
   } finally {
     chrome.kill();
@@ -170,10 +177,12 @@ async function main() {
   const manifest = {
     ...(URL_ARG ? { source: 'url', url: URL_ARG } : { source: 'local', commit }),
     taken: new Date().toISOString().slice(0, 10),
-    theme: 'dark',
+    theme: 'light,dark',
     shots: {
-      desktop: { file: 'desktop.png', viewport: '1440x900', deviceScaleFactor: 1 },
-      mobile: { file: 'mobile.png', viewport: '390x844', deviceScaleFactor: 2 },
+      desktop: { file: 'desktop.png', viewport: '1440x900', deviceScaleFactor: 1, theme: 'dark' },
+      mobile: { file: 'mobile.png', viewport: '390x844', deviceScaleFactor: 2, theme: 'dark' },
+      'desktop-light': { file: 'desktop-light.png', viewport: '1440x900', deviceScaleFactor: 1, theme: 'light' },
+      'mobile-light': { file: 'mobile-light.png', viewport: '390x844', deviceScaleFactor: 2, theme: 'light' },
     },
   };
   writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
