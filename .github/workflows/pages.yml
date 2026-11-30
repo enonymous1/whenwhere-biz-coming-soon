@@ -10,9 +10,9 @@
 # main is v0.2.2 (verified live 2026-11-29). Move the caller to @v1
 # once v0.2.2 is tagged and v1 is moved to it.
 #
-# deploy: false is the TRIAL — build + upload only, the live site is
-# untouched. It proves the wiring (parse, permissions, upload) before
-# the real deploy. Flip it to true once a run goes green.
+# deploy: true — build, upload, and deploy. The trial run with
+# deploy: false passed first (build & upload green in 9s, deploy
+# skipped, live site untouched), so the wiring is proven.
 #
 # REQUIRED permissions: a reusable workflow's jobs can only use what
 # the CALLING job grants. The nested deploy job requests pages:write
@@ -39,4 +39,4 @@ jobs:
     with:
       runtime: static
       artifact_path: .
-      deploy: false
+      deploy: true
