@@ -1,0 +1,37 @@
+# Shoot the live coming-soon page after every successful deploy.
+#
+# This is a caller for the central reusable screenshot workflow in
+# enonymous1/gh-actions — the capture logic lives there, this repo
+# only declares WHAT to shoot. The shots upload as an artifact on
+# the run (artifact: coming-soon-screenshots); nothing is committed
+# by this workflow.
+#
+# Ref is @main, not @v1: v1 still points at gh-actions v0.2.0, and
+# main is v0.2.2 (verified live 2026-11-29). Move the caller to @v1
+# once v0.2.2 is tagged and v1 is moved to it.
+#
+# Trigger: by hand (workflow_dispatch), or automatically when the
+# Deploy to GitHub Pages workflow finishes — but only when that
+# deploy SUCCEEDED (the if on the job), so a failed deploy never
+# gets screenshotted.
+#
+# Committing the shots back into screenshots/ is a separate step
+# (the auto-commit workflow): the capture runs against the live
+# site, so it can only run after the deploy, and a commit from this
+# run must not re-trigger the deploy. See the delivery notes for
+# the design.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+
+jobs:
+  shoot:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    uses: enonymous1/gh-actions/.github/workflows/screenshot.yml@main
+    with:
+      url: https://whenwhere.biz/
+      artifact_name: coming-soon-screenshots
