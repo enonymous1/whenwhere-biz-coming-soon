@@ -68,10 +68,18 @@ Desktop:
 
 ![Coming Soon on desktop — the wordmark, headline, and single email signup](screenshots/desktop.png)
 
+Desktop, light mode — the same page in warm ivory:
+
+![Coming Soon on desktop, light mode — the same page in warm ivory](screenshots/desktop-light.png)
+
 Mobile — the form stacks, the button goes full-width, and the email
 field centers:
 
 <img src="screenshots/mobile.png" width="390" alt="Coming Soon on mobile — the same page, form stacked and button full-width">
+
+Mobile, light mode:
+
+<img src="screenshots/mobile-light.png" width="390" alt="Coming Soon on mobile, light mode — the same page in warm ivory">
 
 ## Launch-list setup
 
