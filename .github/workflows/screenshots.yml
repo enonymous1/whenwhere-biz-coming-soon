@@ -26,11 +26,19 @@
 # Trigger: by hand (workflow_dispatch), or automatically when the
 # Deploy to GitHub Pages workflow finishes — but only when that
 # deploy SUCCEEDED (the if on the check job), so a failed deploy
-# never gets screenshotted as if it were the new page.
+# never gets screenshotted as if it were the new page. Dispatch with
+# force=true to re-shoot even when the set looks current — the only
+# way back from a bad set (a manifest that calls an error page
+# current), since the gate would otherwise skip every re-shoot.
 name: Screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-shoot even if the set looks current"
+        type: boolean
+        default: false
   workflow_run:
     workflows: ["Deploy to GitHub Pages"]
     types: [completed]
@@ -57,7 +65,9 @@ jobs:
           raw_sha="${{ github.event.workflow_run.head_sha || github.sha }}"
           short_sha=$(git rev-parse --short "$raw_sha")
           echo "deploy_sha=$short_sha" >> "$GITHUB_OUTPUT"
-          if git merge-base --is-ancestor "$page_commit" "$manifest_commit"; then
+          if [ "${{ inputs.force }}" = "true" ]; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          elif git merge-base --is-ancestor "$page_commit" "$manifest_commit"; then
             echo "stale=false" >> "$GITHUB_OUTPUT"
           else
             echo "stale=true" >> "$GITHUB_OUTPUT"
