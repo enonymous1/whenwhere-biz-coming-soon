@@ -1,14 +1,14 @@
 # When&Where.biz — Coming Soon
 
 The coming-soon page for When&Where.biz: weddings, celebrations, and
-drone light shows across Charlottesville and Central Virginia. It is
-the placeholder that holds `whenwhere.biz` until the full site is
-ready — one page, one job: collect emails for the launch list.
+drone light shows across Charlottesville and Central Virginia. It was
+the placeholder that held `whenwhere.biz` until the full site launched
+on 2026-12-01 — one page, one job: collect emails for the launch list.
+It still does that job at its project URL.
 
-**Live:** <https://whenwhere.biz/> — GitHub Pages, deployed from
-this repo (see [Deployment](#deployment)). The project URL
-<https://enonymous1.github.io/whenwhere-biz-coming-soon/> redirects
-there.
+**Live:** <https://enonymous1.github.io/whenwhere-biz-coming-soon/>
+— GitHub Pages, deployed from this repo (see
+[Deployment](#deployment)).
 
 ## What is on the page
 
@@ -176,14 +176,15 @@ launch list lives in the Sheet, not the repo.
 
 ## Custom domain
 
-`whenwhere.biz` already serves this page — the domain is held at
+`whenwhere.biz` used to serve this page — the domain is held at
 Wix (registrar Tucows, DNS managed in Wix), and the move from Wix
-to GitHub Pages is what the repo's `CNAME` file + DNS records do.
+to GitHub Pages is what this repo's `CNAME` file + DNS records did.
 Full step-by-step, including troubleshooting, is in
 [docs/CUSTOM-DOMAIN.md](docs/CUSTOM-DOMAIN.md). The shape of it:
 
-- The repo carries a `CNAME` file with `whenwhere.biz` — that is
-  what tells GitHub the domain belongs to this page.
+- The repo carried a `CNAME` file with `whenwhere.biz` — that is
+  what told GitHub the domain belonged to this page (until the
+  domain moved to the main site on 2026-12-01).
 - In Wix (**Settings → Domains → `whenwhere.biz` → DNS records**,
   or Advanced), the records that pointed the domain at Wix were
   replaced with GitHub's Pages addresses:
@@ -205,13 +206,13 @@ Full step-by-step, including troubleshooting, is in
 The Wix site itself was never deleted, just disconnected from the
 domain — going back would mean pointing the DNS at Wix's records
 again. The github.io URL kept working the whole time, so the page
-was never down while the domain moved. When the full site is
-ready, this page is the one that comes down — the `CNAME` moves
-to the main-site repo, the DNS stays exactly the same, and
-`whenwhere.biz` starts serving the main site instead.
+was never down while the domain moved. On 2026-12-01 the domain
+moved to the main site — the `CNAME` left this repo for
+`whenwhere-biz-main-site`, the DNS stayed exactly the same, and
+`whenwhere.biz` started serving the main site instead.
 
-When the full site is ready, this page is the one that comes down —
-`whenwhere.biz` points at the main site instead.
+The domain has moved to the main site — `whenwhere.biz` now serves
+it, and this page lives at its project URL.
 
 ## Project structure
 

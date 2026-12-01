@@ -78,7 +78,7 @@ jobs:
     if: ${{ needs.check.outputs.stale == 'true' }}
     uses: enonymous1/gh-actions/.github/workflows/screenshot.yml@main
     with:
-      url: https://whenwhere.biz/
+      url: https://enonymous1.github.io/whenwhere-biz-coming-soon/
       viewports: "desktop:1440x900,mobile:390x844"
       themes: "light,dark"
       artifact_name: coming-soon-screenshots

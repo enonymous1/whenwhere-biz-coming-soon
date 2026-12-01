@@ -7,7 +7,7 @@
 //
 // By default it serves this repo over local HTTP and shoots that copy, so
 // the pictures show exactly what is committed. Pass --url to shoot a live
-// URL instead (e.g. https://whenwhere.biz after a push). --proxy hands a
+// URL instead (e.g. https://enonymous1.github.io/whenwhere-biz-coming-soon/ after a push). --proxy hands a
 // proxy to Chrome (needed on the dev box for the Google Fonts to load;
 // on a normal machine leave it off). --chrome overrides Chrome discovery.
 //

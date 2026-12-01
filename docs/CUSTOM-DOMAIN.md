@@ -1,5 +1,10 @@
 # Custom domain — point whenwhere.biz at this page
 
+> Done — the domain moved to the main site on 2026-12-01. This doc
+> is the record of how the coming-soon page held it. The `CNAME`
+> left this repo for `whenwhere-biz-main-site`; the DNS did not
+> change.
+
 This page is built to hold `whenwhere.biz` until the full site is
 ready. A GitHub Pages custom domain does that: the address bar stays
 on `whenwhere.biz` (no redirect to the github.io URL), GitHub

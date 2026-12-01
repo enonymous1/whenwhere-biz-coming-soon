@@ -29,7 +29,7 @@ Chrome/Chromium binary (it looks in the usual places, or set
 confirm what is actually deployed — pass `--url`:
 
 ```bash
-node tools/shoot-screenshots.mjs --url https://whenwhere.biz
+node tools/shoot-screenshots.mjs --url https://enonymous1.github.io/whenwhere-biz-coming-soon/
 ```
 
 On the dev box, Chrome needs the egress proxy for the Google Fonts to
@@ -66,4 +66,4 @@ from a working copy.
 
 `screenshots/` deploys with the site (the Pages workflow uploads the
 whole repo), so the current pair is also directly linkable, e.g.
-`https://whenwhere.biz/screenshots/desktop.png`.
+`https://enonymous1.github.io/whenwhere-biz-coming-soon/screenshots/desktop.png`.
