@@ -1,7 +1,7 @@
 {
-  "source": "local",
-  "commit": "3a6865d",
-  "taken": "2026-11-30",
+  "source": "live",
+  "commit": "d00eb19",
+  "taken": "2026-12-01",
   "theme": "light,dark",
   "shots": {
     "desktop": {
