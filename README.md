@@ -155,6 +155,8 @@ Hosted on GitHub Pages via GitHub Actions — free, fast, versioned in
 git, and no backend server needed. The workflow
 (`.github/workflows/pages.yml`) deploys the page on every push to
 `main`. There is no build step: what is committed is what goes live.
+Both workflows (deploy + the screenshots refresh) are documented in
+[docs/workflows.md](docs/workflows.md).
 
 **One-time setup:**
 
@@ -220,13 +222,15 @@ it, and this page lives at its project URL.
 whenwhere-biz-coming-soon/
 ├── .github/
 │   └── workflows/
-│       └── pages.yml           # deploy on push to main
+│       ├── pages.yml           # deploy on push to main (central reusable workflow)
+│       └── screenshots.yml     # re-shoot screenshots/ after a deploy, commit back
 ├── apps-script/
 │   └── Code.gs                 # Apps Script doPost for the launch-list Sheet
 ├── docs/
 │   ├── LAUNCH-LIST-SETUP.md    # private Sheet + Apps Script setup, testing, troubleshooting
 │   ├── LAUNCH-LIST-PIPELINE.md # how one signup travels: form → Sheet → emails → launch
-│   └── CUSTOM-DOMAIN.md        # point whenwhere.biz at this page (DNS + HTTPS)
+│   ├── CUSTOM-DOMAIN.md        # point whenwhere.biz at this page (DNS + HTTPS)
+│   └── workflows.md            # the two workflows: triggers, jobs, actions used
 ├── screenshots/
 │   ├── desktop.png             # current desktop shot (1440×900, dark mode)
 │   ├── mobile.png              # current mobile shot (390×844, dark mode)
@@ -242,7 +246,6 @@ whenwhere-biz-coming-soon/
 ├── config.js                   # WHENWHERE_CONFIG (the launch-list endpoint)
 ├── app.js                      # signup form + sky canvas
 ├── favicon.png
-├── CNAME
 ├── README.md
 └── LICENSE                     # © 2026 When&Where.biz, all rights reserved
 ```
