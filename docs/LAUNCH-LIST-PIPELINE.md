@@ -25,22 +25,16 @@ it runs day to day — and on launch day.
 ## The pipeline at a glance
 
 ```mermaid
-flowchart TD
-    subgraph Visitor
-        A[Finds the coming-soon page] --> B[Enters an email, hits Notify Me]
-        B --> C[Sees You're on the list]
-        C --> D[Gets the confirmation email]
-        D --> E[Gets the launch email, once, at launch]
-    end
-    subgraph System
-        F[Validates, dedups, saves a row] --> G[Emails the visitor + the manager]
-    end
-    subgraph Manager
-        H[Reads the notification email] --> I[Handles removal replies]
-        I --> J[At launch: exports the Sheet, sends the launch email]
-    end
-    B --> F
-    G --> H
+flowchart LR
+    A[Visitor finds the coming-soon page] --> B[Enters an email, hits Notify Me]
+    B --> C[Sees You're on the list]
+    C --> D[Gets the confirmation email]
+    D --> E[Gets the launch email, once, at launch]
+    B --> F[System validates, dedups, saves a row]
+    F --> G[System emails the visitor + the manager]
+    G --> H[Manager reads the notification email]
+    H --> I[Handles removal replies]
+    I --> J[At launch: exports the Sheet, sends the launch email]
 ```
 
 ---
