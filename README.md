@@ -73,13 +73,9 @@ Desktop, light mode — the same page in warm ivory:
 ![Coming Soon on desktop, light mode — the same page in warm ivory](screenshots/desktop-light.png)
 
 Mobile — the form stacks, the button goes full-width, and the email
-field centers:
+field centers (dark, then light):
 
-<img src="screenshots/mobile.png" width="390" alt="Coming Soon on mobile — the same page, form stacked and button full-width">
-
-Mobile, light mode:
-
-<img src="screenshots/mobile-light.png" width="390" alt="Coming Soon on mobile, light mode — the same page in warm ivory">
+<img src="screenshots/mobile.png" width="390" alt="Coming Soon on mobile — the same page, form stacked and button full-width"> <img src="screenshots/mobile-light.png" width="390" alt="Coming Soon on mobile, light mode — the same page in warm ivory">
 
 ## Launch-list setup
 
@@ -124,7 +120,7 @@ into whatever sends the launch email.
 How one signup travels:
 
 ```mermaid
-flowchart TB
+flowchart LR
     V[Visitor enters email, clicks Notify Me] --> P[POST to the Apps Script Web app]
     P --> D{Address already in the Sheet?}
     D -- Yes --> O[Return ok — no second row]
@@ -176,46 +172,6 @@ Both workflows (deploy + the screenshots refresh) are documented in
 not need a redeploy of anything else — the page is static, and the
 launch list lives in the Sheet, not the repo.
 
-## Custom domain
-
-`whenwhere.biz` used to serve this page — the domain is held at
-Wix (registrar Tucows, DNS managed in Wix), and the move from Wix
-to GitHub Pages is what this repo's `CNAME` file + DNS records did.
-Full step-by-step, including troubleshooting, is in
-[docs/CUSTOM-DOMAIN.md](docs/CUSTOM-DOMAIN.md). The shape of it:
-
-- The repo carried a `CNAME` file with `whenwhere.biz` — that is
-  what told GitHub the domain belonged to this page (until the
-  domain moved to the main site on 2026-12-01).
-- In Wix (**Settings → Domains → `whenwhere.biz` → DNS records**,
-  or Advanced), the records that pointed the domain at Wix were
-  replaced with GitHub's Pages addresses:
-
-  | Host | Type | Value |
-  | --- | --- | --- |
-  | `@` | A | `185.199.108.153` |
-  | `@` | A | `185.199.109.153` |
-  | `@` | A | `185.199.110.153` |
-  | `@` | A | `185.199.111.153` |
-  | `www` | CNAME | `enonymous1.github.io` |
-
-  Mail and verification records (MX, TXT) were left alone; only
-  the records that serve the website changed.
-- Once the DNS resolved to GitHub, **Enforce HTTPS** was turned on
-  in the repo's **Settings → Pages**; GitHub provisions the
-  certificate for free.
-
-The Wix site itself was never deleted, just disconnected from the
-domain — going back would mean pointing the DNS at Wix's records
-again. The github.io URL kept working the whole time, so the page
-was never down while the domain moved. On 2026-12-01 the domain
-moved to the main site — the `CNAME` left this repo for
-`whenwhere-biz-main-site`, the DNS stayed exactly the same, and
-`whenwhere.biz` started serving the main site instead.
-
-The domain has moved to the main site — `whenwhere.biz` now serves
-it, and this page lives at its project URL.
-
 ## Project structure
 
 ```text
@@ -233,7 +189,7 @@ whenwhere-biz-coming-soon/
 ├── docs/
 │   ├── LAUNCH-LIST-SETUP.md    # private Sheet + Apps Script setup, testing, troubleshooting
 │   ├── LAUNCH-LIST-PIPELINE.md # how one signup travels: form → Sheet → emails → launch
-│   ├── CUSTOM-DOMAIN.md        # point whenwhere.biz at this page (DNS + HTTPS)
+│   ├── CUSTOM-DOMAIN.md        # the whenwhere.biz domain move (DNS + HTTPS history)
 │   └── workflows.md            # the two workflows: triggers, jobs, actions used
 ├── screenshots/
 │   ├── desktop.png             # current desktop shot (1440×900, dark mode)
