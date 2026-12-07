@@ -11,12 +11,13 @@
  * "ok". Apps Script always answers HTTP 200, so the status
  * cannot distinguish accept from reject; the body is the
  * verdict. Double-submit is blocked client-side (inFlight +
- * disabled button) and server-side (dedup in Code.gs).
+ * disabled button) and server-side (dedup in
+ * apps-script/01-endpoints.gs).
  */
 (function () {
   "use strict";
 
-  // Keep byte-identical to the regex in apps-script/Code.gs.
+  // Keep byte-identical to the regex in apps-script/00-config.gs.
   // It knowingly rejects a few valid addresses (1-char TLDs,
   // quoted local parts, non-ASCII) — the price of one regex
   // both sides can share. Loosen one side only and the page

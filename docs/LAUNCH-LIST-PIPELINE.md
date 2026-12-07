@@ -53,7 +53,7 @@ Before any of this works, the manager has already done the following
 | Manager does | Where |
 |---|---|
 | Creates the **private launch-list Sheet** — e.g. `When&Where — Launch list`. Never published to web, Share on Restricted. It holds people's email addresses. | Google Sheets |
-| Pastes `apps-script/Code.gs` into the Sheet's Apps Script editor, leaves `SEND_CONFIRMATION` on, optionally sets `NOTIFY_EMAIL` to his personal Gmail, and deploys it as a web app (Execute as: Me, Who has access: Anyone). | Apps Script |
+| Pastes the four `apps-script/*.gs` files into the Sheet's Apps Script editor, leaves `SEND_CONFIRMATION` on, optionally sets `NOTIFY_EMAIL` to his personal Gmail, and deploys it as a web app (Execute as: Me, Who has access: Anyone). | Apps Script |
 | Puts the web app URL in the page as `LAUNCH_LIST_ENDPOINT` (in `WHENWHERE_CONFIG` in `config.js`, and in the form's `action` in `index.html` — the two must stay in sync). | `config.js` + `index.html` |
 | Points `whenwhere.biz` at the page and turns on Enforce HTTPS once DNS resolves. | `docs/CUSTOM-DOMAIN.md` |
 
@@ -128,7 +128,7 @@ for now — under the display name **When&Where.biz** (the `name`
 option on each send, same as the main site's emails). Sending from
 `hello@whenwhere.biz` needs a mailbox for that address first
 (there is none yet), then a verified Gmail "Send mail as" alias
-for it, and a switch in `Code.gs` from `MailApp` to
+for it, and a switch in `01-endpoints.gs` from `MailApp` to
 `GmailApp.sendEmail({ from: ... })`.
 
 ### The confirmation (to the visitor)

@@ -34,7 +34,8 @@
   - The endpoint URL is a public write endpoint by design (the page
     is public, so the URL is visible to anyone who views source).
     There is no auth token to rotate. Abuse protection lives on the
-    server (see Code.gs: LockService dedup, rate limits are Google's,
+    server (see apps-script/01-endpoints.gs: LockService dedup,
+    rate limits are Google's,
     not ours) — do not "fix" this by hiding the URL in the page;
     hiding it does not hide it.
   - No email address is listed anywhere on the page, by design.
@@ -63,7 +64,7 @@
        .form-note rules are gone — except .form-note is now genuinely
        used by the <noscript> note, so it stays, with a comment.
   [R8] Email input gains maxlength="254" (RFC 5321/5322 limit),
-       matching the server-side cap added in Code.gs.
+       matching the server-side cap in apps-script/00-config.gs.
   [R9] min-height gains a 100vh fallback before 100dvh (older Safari
        ignores dvh and would otherwise get no minimum height).
   [R10] canonical link + og:image added; theme-color added per scheme.

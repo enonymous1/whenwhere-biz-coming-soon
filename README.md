@@ -86,8 +86,8 @@ Mobile, light mode:
 Full step-by-step instructions — private Sheet, Apps Script
 deployment, testing, and troubleshooting — are in
 [docs/LAUNCH-LIST-SETUP.md](docs/LAUNCH-LIST-SETUP.md). The short
-version: create a new private Google Sheet, paste
-`apps-script/Code.gs` into its Apps Script editor, deploy it as
+version: create a new private Google Sheet, paste the four
+`apps-script/*.gs` files into its Apps Script editor, deploy it as
 a Web app (Execute as: Me, Who has access: Anyone), paste the Web
 app URL as `LAUNCH_LIST_ENDPOINT` in `WHENWHERE_CONFIG` in
 `config.js`, push once. After that, every signup lands as a row in
@@ -224,8 +224,12 @@ whenwhere-biz-coming-soon/
 │   └── workflows/
 │       ├── pages.yml           # deploy on push to main (central reusable workflow)
 │       └── screenshots.yml     # re-shoot screenshots/ after a deploy, commit back
-├── apps-script/
-│   └── Code.gs                 # Apps Script doPost for the launch-list Sheet
+├── apps-script/                # launch-list backend, pasted into Google by hand
+│   ├── 00-config.gs            # settings (NOTIFY_EMAIL, SEND_CONFIRMATION)
+│   ├── 01-endpoints.gs         # doGet + doPost
+│   ├── 02-emails.gs            # notification + confirmation builders
+│   ├── 03-sheet.gs             # Sheet helpers (tab, dedup, escaping)
+│   └── README.md               # file map, paste steps, contract, review history
 ├── docs/
 │   ├── LAUNCH-LIST-SETUP.md    # private Sheet + Apps Script setup, testing, troubleshooting
 │   ├── LAUNCH-LIST-PIPELINE.md # how one signup travels: form → Sheet → emails → launch

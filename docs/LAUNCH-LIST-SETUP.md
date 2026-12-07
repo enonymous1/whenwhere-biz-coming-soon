@@ -35,9 +35,13 @@ one field.
 
 1. In the Sheet: **Extensions → Apps Script**. A new script editor
    opens with a default `Code.gs`.
-2. Delete the default contents and paste in the whole of
-   `apps-script/Code.gs` from this repo.
-3. Save (Ctrl/Cmd+S). There are two settings at the top:
+2. Create four script files (**+ → Script**) named `00-config`,
+   `01-endpoints`, `02-emails`, `03-sheet` and paste each
+   `apps-script/*.gs` file from this repo into its namesake. Delete
+   the default `Code.gs` contents — or the file — so nothing is
+   defined twice. (Apps Script has no imports; the files share one
+   global scope, and the numbers set load order.)
+3. Save (Ctrl/Cmd+S). There are two settings, both in `00-config.gs`:
    `NOTIFY_EMAIL` — leave it blank and the Sheet is the only
    record, no per-signup email. Put your Gmail there if you want
    one email per signup (useful while testing; noisy once the
@@ -82,7 +86,7 @@ one field.
    the list", but **no second row** appears — repeat signups are
    deduped.
 
-If you ever change `Code.gs` after deploying, deploy it again as a
+If you ever change the script after deploying, deploy it again as a
 **new version** (Manage deployments → edit → new version). The URL
 stays the same.
 
@@ -117,7 +121,7 @@ stays the same.
   script runs as — your personal Gmail, for now. Sending from
   `hello@whenwhere.biz` needs a mailbox for that address first
   (there is none yet), then a verified Gmail "Send mail as" alias
-  for it, and a switch in `Code.gs` from `MailApp` to
+  for it, and a switch in `01-endpoints.gs` from `MailApp` to
   `GmailApp.sendEmail({ from: ... })`. That is a later change, not
   a settings tweak. **Quota:** Apps Script counts recipients, not
   emails — a consumer Gmail account gets 100 a day, so with both
@@ -157,7 +161,7 @@ happens to the list before then — is in
 | "Something went wrong — please try again" | The script errored or the URL is wrong | Open the Web app URL in a browser — it should show "When&Where launch list — POST an email to join." If it doesn't, the deployment is wrong (step 3). Then check the Apps Script **Executions** log for the error. |
 | "That’s taking too long — please try again" | The script took over 15 seconds to answer (slow first run, or a very large list making the dedup scan slow) | Try again — the server dedups, so a retry cannot create a second row. If it keeps happening, check the **Executions** log for how long each run takes. |
 | Page says "You're on the list" but no row appears | A duplicate address (deduped — expected), or the row went to a different Sheet | Check the `Launch list` tab in the Sheet the script is bound to. If you pasted the script into the wrong Sheet, move it. |
-| Signed up but got no confirmation email | `SEND_CONFIRMATION` is off, the mail went to spam, or the day's 100-recipient quota is used up (each signup costs two recipients while both emails are on) | Check spam first, then `SEND_CONFIRMATION` at the top of `Code.gs`, then the Apps Script **Executions** log — a failed send is logged there, and the signup itself is unaffected. |
+| Signed up but got no confirmation email | `SEND_CONFIRMATION` is off, the mail went to spam, or the day's 100-recipient quota is used up (each signup costs two recipients while both emails are on) | Check spam first, then `SEND_CONFIRMATION` in `00-config.gs`, then the Apps Script **Executions** log — a failed send is logged there, and the signup itself is unaffected. |
 | The form does nothing at all | JavaScript error, or the endpoint never got set | Open the browser console for the error; check `WHENWHERE_CONFIG` in `config.js` (loaded before `app.js`) and the URL ends in `/exec`. |
 
 ## Why this instead of a mailing-list service

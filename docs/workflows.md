@@ -105,5 +105,5 @@ screenshotted as if it were the new page.
   is moved to a current release.
 - **No CI gate on the page itself.** There is no test suite to run —
   the page is static HTML/CSS/JS, and the deploy is the check. The
-  Apps Script backend (`apps-script/Code.gs`) is pasted into Google
-  by hand; no workflow touches it.
+  Apps Script backend (`apps-script/`, four `.gs` files) is pasted
+  into Google by hand; no workflow touches it.
